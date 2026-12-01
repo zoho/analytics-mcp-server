@@ -238,7 +238,7 @@ async function checkEnvVars(): Promise<CheckResult[]> {
     if (v.value !== v.value.trim()) {
       results.push(makeResult(
         `env:${v.key}`, 'FAIL',
-        `${v.key} has leading or trailing whitespace. Suggested fix: "${v.value.trim()}"`
+        `${v.key} has leading or trailing whitespace. Leading and trailing spaces should be removed from the value.`
       ));
       continue;
     }
