@@ -1,6 +1,6 @@
 {
   "name": "zoho-analytics-mcp-server",
-  "version": "1.0.8",
+  "version": "1.1.0",
   "description": "MCP server implementation for Zoho Analytics",
   "bin": {
     "zoho-analytics-mcp-server": "./dist/src/index.js"

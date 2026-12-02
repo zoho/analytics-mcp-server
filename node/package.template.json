@@ -1,6 +1,6 @@
 {
   "name": "{{PACKAGE_NAME}}",
-  "version": "1.0.8",
+  "version": "1.1.0",
   "description": "{{PACKAGE_DESCRIPTION}}",
   "bin": {
     "{{BINARY_NAME}}": "./dist/src/index.js"

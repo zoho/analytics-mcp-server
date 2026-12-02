@@ -5,7 +5,7 @@ const path = require('path');
 const { Readable } = require('stream');
 const FormData = require('form-data');
 const querystring = require('querystring');
-const mcpVersionTag = "v1.0.8";
+const mcpVersionTag = "v1.1.0";
 
 
 class AnalyticsClient
