@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · Zoho MCP</title>
+<meta name="description" content="Overview of the remote Zoho MCP server for Zoho Analytics: capabilities and troubleshooting.">
+<link rel="icon" type="image/png" href="icons/zoho-analytics-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <button class="icon-btn" id="menu-btn" aria-label="Toggle navigation">☰</button>
+  <a class="brand" href="index.html"><img class="brand-mark" src="icons/zoho-analytics-icon.png" alt="" width="32" height="32">Zoho Analytics <small>Agent Offerings</small></a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="index.html">Overview</a>
+    <a href="plugins.html">Local</a>
+    <a href="mcp-servers.html" class="active">Remote</a>
+    <button class="icon-btn" id="theme-btn" aria-label="Toggle theme">◐</button>
+  </nav>
+</div></header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Site pages"></aside>
+<main>
+
+<span class="eyebrow">Remote · Zoho MCP</span>
+<h1>Overview <span class="badge">Remote</span></h1>
+<p class="lead">Connect any MCP-compatible AI host to your Zoho Analytics data with the remote Zoho MCP server: nothing to install, and you sign in through your browser. See <a href="mcp-setup.html">Setup</a> to get started and the <a href="mcp-tools.html">Tools Reference</a> for every available tool.</p>
+
+<div class="callout"><p><strong class="t">Want more agent-friendly tools?</strong>Zoho MCP tools map 1:1 with APIs, and code mode and file import/export may not be available. If you need those, use <a href="plugins.html">Local (Agent Plugin)</a>, which bundles skills and an agent-optimised MCP server.</p></div>
+
+<!-- ================= CAPABILITIES ================= -->
+<h2 id="capabilities" data-toc="Capabilities">Capabilities</h2>
+<p>Once connected, your agent can work with Zoho Analytics through these high-level capabilities. You choose which ones to enable when you create the server (see <a href="mcp-setup.html">Setup</a>).</p>
+<div class="grid">
+  <div class="card"><div class="ico">🗂️</div><h3>Workspaces &amp; organizations</h3><p>Browse organizations and workspaces, create workspaces, and mark workspaces as favorites.</p></div>
+  <div class="card"><div class="ico">📥</div><h3>Tables &amp; data</h3><p>Create tables and add, update (upsert) or delete rows.</p></div>
+  <div class="card"><div class="ico">🔌</div><h3>Data sources</h3><p>List data sources, review the last import, sync or refetch data and update connections.</p></div>
+  <div class="card"><div class="ico">🔎</div><h3>Views, folders &amp; trash</h3><p>Find and inspect views and column dependents, organise them in folders, and restore or delete views.</p></div>
+  <div class="card"><div class="ico">📊</div><h3>Reports, dashboards &amp; slideshows</h3><p>Create and update charts, pivots, summaries, dashboards and slideshows.</p></div>
+  <div class="card"><div class="ico">🧮</div><h3>SQL, query tables &amp; export</h3><p>Create or edit query tables, run SQL export jobs and export view data.</p></div>
+  <div class="card"><div class="ico">➕</div><h3>Formulas</h3><p>Add, edit, delete and inspect custom and aggregate formulas.</p></div>
+  <div class="card"><div class="ico">🏷️</div><h3>Tags &amp; favorites</h3><p>Create and apply tags, find tagged views, and favorite views and workspaces.</p></div>
+  <div class="card"><div class="ico">🔔</div><h3>Alerts</h3><p>Create, update, run, activate and delete alerts, and view their events.</p></div>
+  <div class="card"><div class="ico">🤝</div><h3>Sharing, users &amp; groups</h3><p>Share views, manage sharing, and look up users, admins, roles and groups.</p></div>
+  <div class="card"><div class="ico">🔗</div><h3>Linked workspaces &amp; variables</h3><p>Link, unlink and sync workspaces, and manage workspace variables.</p></div>
+  <div class="card"><div class="ico">💾</div><h3>Backup &amp; restore</h3><p>Back up workspaces, restore from backups and check their status.</p></div>
+  <div class="card"><div class="ico">🤖</div><h3>AutoML</h3><p>Create, run and delete AutoML analyses, deploy models and run what-if analysis.</p></div>
+</div>
+<p>See the <a href="mcp-tools.html">tools reference</a> for the individual tools in each group.</p>
+
+<h2 id="troubleshooting" data-toc="Troubleshooting">Troubleshooting</h2>
+<details><summary>Server doesn’t appear in my host</summary><div><p>Restart the host fully. Also check that the MCP Server URL was pasted in full.</p></div></details>
+<details><summary>Authorization errors</summary><div><p>If you chose <em>Authorize on Demand</em>, sign in again through the browser prompt. If you chose <em>Authorize via Connection</em>, check the connection is still valid in the Zoho MCP console.</p></div></details>
+<details><summary>Tools return no data or permission errors</summary><div><p>Confirm the URL is for your region and that the authorizing account can access the workspace. Check that the tools are enabled on the server in the Zoho MCP console.</p></div></details>
+
+<div class="callout warn"><p><strong class="t">Good to know</strong>Tool calls consume Zoho Analytics API units, and the data an agent retrieves is shared with the LLM you use. The MCP servers are under active development, so tools may change.</p></div>
+<div class="callout"><p><strong class="t">Need help?</strong>Email <a href="mailto:support@zohoanalytics.com">support@zohoanalytics.com</a></p></div>
+
+<div class="page-nav" id="page-nav"></div>
+</main>
+<aside class="toc-aside" aria-label="On this page"><h4>On this page</h4><nav class="toc" id="toc"></nav></aside>
+</div>
+<footer class="site-footer">© Zoho Corporation Pvt. Ltd. · <a href="https://www.zoho.com/analytics/" target="_blank" rel="noopener">zoho.com/analytics</a> · <a href="https://github.com/zoho/analytics-mcp-server" target="_blank" rel="noopener">GitHub</a></footer>
+<script src="assets/nav.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

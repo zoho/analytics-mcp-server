@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local (Agent Plugin) · Zoho Analytics Agent Offerings</title>
+<meta name="description" content="Install the Zoho Analytics Agent Plugin in Claude Code, Claude Desktop, Cursor and VS Code and let your AI agent build reports, query data and manage workspaces.">
+<link rel="icon" type="image/png" href="icons/zoho-analytics-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <button class="icon-btn" id="menu-btn" aria-label="Toggle navigation">☰</button>
+  <a class="brand" href="index.html"><img class="brand-mark" src="icons/zoho-analytics-icon.png" alt="" width="32" height="32">Zoho Analytics <small>Agent Offerings</small></a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="index.html">Overview</a>
+    <a href="plugins.html" class="active">Local</a>
+    <a href="mcp-servers.html">Remote</a>
+    <button class="icon-btn" id="theme-btn" aria-label="Toggle theme">◐</button>
+  </nav>
+</div></header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Site pages"></aside>
+<main>
+
+<span class="eyebrow">Local</span>
+<h1>Zoho Analytics Agent Plugin <span class="badge">Local</span></h1>
+<p class="lead">Give your AI agent a complete Zoho Analytics toolkit in one install: ready-made skills, a connected MCP server and guided setup. Ask in plain English; the agent queries data, builds reports and manages your workspaces.</p>
+<div class="btn-row">
+  <a class="btn primary" href="#install">Install the plugin</a>
+  <a class="btn" href="https://github.com/zoho/analytics-mcp-server" target="_blank" rel="noopener">View on GitHub</a>
+</div>
+
+<h2 id="overview" data-toc="Overview">Why use the plugin?</h2>
+<p>An MCP server alone gives an agent <em>tools</em>. The plugin adds <em>know-how</em>: skills that teach the agent how Zoho Analytics works, so it picks the right tool, writes correct SQL and builds the report you actually meant.</p>
+<div class="grid">
+  <div class="card featured"><div class="ico">⚡</div><h3>One-step install</h3><p>One command in Claude Code, or a double-click bundle in Claude Desktop. Credentials are collected for you and stored securely.</p></div>
+  <div class="card"><div class="ico">🧠</div><h3>Built-in skills</h3><p>Analytics skills cover workspaces, tables, formulas, reports and relationships. A second skill builds custom visuals.</p></div>
+  <div class="card"><div class="ico">🔌</div><h3>MCP server included</h3><p>Bundles the Node.js Zoho Analytics MCP server with no separate config files to maintain.</p></div>
+  <div class="card"><div class="ico">🔒</div><h3>Scoped file access</h3><p>Imports and exports are limited to one folder you choose. Nothing outside it is read or written.</p></div>
+</div>
+
+<h2 id="capabilities" data-toc="What you can do">What you can do</h2>
+<p>Once installed, try prompts like these:</p>
+<div class="prompt">“List the workspaces in my organization and show the tables in <em>Sales Analytics</em>.”</div>
+<div class="prompt">“Which 10 products had the highest revenue last quarter? Show me a bar chart.”</div>
+<div class="prompt">“Import <code>~/data/orders.csv</code> into a new table called Orders in the Sales workspace.”</div>
+<div class="prompt">“Create a pivot report of revenue by region and month, then add a profit-margin formula column.”</div>
+<div class="prompt">“Build a custom funnel visual for Zoho Analytics and package it as a zip.”</div>
+
+<h2 id="prerequisites" data-toc="Prerequisites">Prerequisites</h2>
+<ul>
+  <li>A <strong>Zoho Analytics</strong> account with an organization. Note your <strong>Organization ID</strong>.</li>
+  <li><strong>Node.js 23 or later</strong>. Run <code>node --version</code> to check.</li>
+  <li>A local folder for the agent to use for imports and exports, for example <code>~/zoho-analytics-data</code>.</li>
+  <li>One of: Claude Code (recommended), Claude Desktop, Cursor or VS Code.</li>
+</ul>
+
+<h2 id="credentials" data-toc="Get your credentials">Get your credentials</h2>
+<p>The plugin authenticates with a Zoho OAuth <strong>Self Client</strong>. This takes about three minutes and you only do it once.</p>
+<ol class="steps">
+  <li><strong>Open the API Console</strong>Go to <a href="https://api-console.zoho.com/" target="_blank" rel="noopener">api-console.zoho.com</a> and sign in. Choose <em>Self Client</em> and create one.</li>
+  <li><strong>Copy the Client ID and Client Secret</strong>They are on the Client Secret tab of your Self Client.</li>
+  <li><strong>Generate a grant code</strong>On the Generate Code tab, enter the scope <code>ZohoAnalytics.fullaccess.all</code>, choose a duration, and click <em>Create</em>.</li>
+  <li><strong>Exchange it for a refresh token</strong>Follow the <a href="https://www.zoho.com/analytics/api/v2/authentication.html" target="_blank" rel="noopener">authentication guide</a> to swap the grant code for a <em>refresh token</em>. Keep it private; it does not expire.</li>
+  <li><strong>Find your Organization ID</strong>In Zoho Analytics, open <em>Profile → Organization Settings</em>. The ID is shown there.</li>
+</ol>
+
+<div class="dc-picker">
+  <strong>Your data center:</strong>
+  <select class="dc-select" aria-label="Data center">
+    <option value="us">US (.com)</option><option value="eu">EU (.eu)</option><option value="in">India (.in)</option><option value="au">Australia (.com.au)</option><option value="jp">Japan (.jp)</option><option value="ca">Canada (.ca)</option><option value="sa">Saudi Arabia (.sa)</option><option value="cn">China (.com.cn)</option>
+  </select>
+  <span>Code samples below update automatically. Tip: if you sign in at <code>analytics.zoho.in</code>, you are on India.</span>
+</div>
+
+<h2 id="install" data-toc="Install">Install the plugin</h2>
+<p>Pick your host. Your choice is remembered across this site.</p>
+
+<div class="tabs">
+  <div class="tab-list" role="tablist">
+    <button role="tab" data-tab="claude-code">Claude Code <span class="badge rec">Recommended</span></button>
+    <button role="tab" data-tab="claude-desktop">Claude Desktop</button>
+    <button role="tab" data-tab="cursor">Cursor</button>
+    <button role="tab" data-tab="vscode">VS Code</button>
+  </div>
+
+  <!-- Claude Code -->
+  <div class="tab-panel" role="tabpanel">
+    <ol class="steps">
+      <li><strong>Add the marketplace</strong>Run inside Claude Code:
+        <div class="code"><span class="lang">claude code</span><pre><code>/plugin marketplace add zoho/analytics-mcp-server</code></pre></div></li>
+      <li><strong>Install the plugin</strong>
+        <div class="code"><span class="lang">claude code</span><pre><code>/plugin install zoho-analytics-plugin@zoho-analytics-marketplace</code></pre></div>
+        Claude Code prompts for the values below. Secrets are stored in your system keychain.</li>
+      <li><strong>Enter your configuration</strong>
+        <div class="table-wrap"><table>
+          <tr><th>Prompt</th><th>Value</th></tr>
+          <tr><td>Client ID</td><td>From your Self Client</td></tr>
+          <tr><td>Client Secret</td><td>From your Self Client</td></tr>
+          <tr><td>Refresh Token</td><td>Generated in the previous section</td></tr>
+          <tr><td>Organization ID</td><td>Your Zoho Analytics org ID</td></tr>
+          <tr><td>Zoho Accounts Server URL</td><td><code data-dc="accounts">https://accounts.zoho.com</code></td></tr>
+          <tr><td>Zoho Analytics Server URL</td><td><code data-dc="api">https://analyticsapi.zoho.com</code></td></tr>
+          <tr><td>Allowed File Root Directory</td><td>Absolute path, e.g. <code>/Users/you/zoho-analytics-data</code></td></tr>
+          <tr><td>Query Data Result Row Limits</td><td>Optional. Default 20, max 1,000</td></tr>
+        </table></div></li>
+      <li><strong>Reload and verify</strong>
+        <div class="code"><span class="lang">claude code</span><pre><code>/reload-plugins
+/mcp</code></pre></div>
+        The <strong>Zoho-Analytics</strong> server should show as <em>connected</em>.</li>
+    </ol>
+  </div>
+
+  <!-- Claude Desktop -->
+  <div class="tab-panel" role="tabpanel">
+    <ol class="steps">
+      <li><strong>Download the two files</strong>From the <a href="https://github.com/zoho/analytics-mcp-server/releases" target="_blank" rel="noopener">GitHub releases page</a> (plugin release <code>v1.0.6-plugin</code>):
+        <ul>
+          <li><a href="https://github.com/zoho/analytics-mcp-server/releases/download/v1.0.6-plugin/zoho-analytics-skill.zip">zoho-analytics-skill.zip</a>: the skills</li>
+          <li><a href="https://github.com/zoho/analytics-mcp-server/releases/download/v1.0.6-plugin/zoho-analytics-v1.0.6-plugin.mcpb">zoho-analytics-v1.0.6-plugin.mcpb</a>: the MCP server extension</li>
+        </ul></li>
+      <li><strong>Upload the skill</strong>Go to <em>Settings → Capabilities → Skills</em>, click <em>Upload skill</em>, and choose the <code>.zip</code>.</li>
+      <li><strong>Install the extension</strong>Go to <em>Settings → Extensions → Advanced settings → Install Extension</em> and choose the <code>.mcpb</code> file.</li>
+      <li><strong>Fill in the configuration form</strong>Enter the same values as listed in the Claude Code tab, then enable the extension.</li>
+      <li><strong>Test it</strong>Start a new chat and ask: <em>“List my Zoho Analytics workspaces.”</em></li>
+    </ol>
+  </div>
+
+  <!-- Cursor -->
+  <div class="tab-panel" role="tabpanel">
+    <p>Cursor reads the same skills and MCP server the plugin ships with. Set them up in two parts.</p>
+    <ol class="steps">
+      <li><strong>Add the MCP server</strong>Open <em>Cursor Settings → Tools &amp; MCP → Add Custom MCP</em> (or edit <code>~/.cursor/mcp.json</code>) and paste:
+        <div class="code"><span class="lang">json · ~/.cursor/mcp.json</span><pre><code>{
+  "mcpServers": {
+    "zoho-analytics": {
+      "command": "npx",
+      "args": ["-y", "zoho-analytics-mcp-server@plugin"],
+      "env": {
+        "ANALYTICS_CLIENT_ID": "<span class="ph">&lt;client-id&gt;</span>",
+        "ANALYTICS_CLIENT_SECRET": "<span class="ph">&lt;client-secret&gt;</span>",
+        "ANALYTICS_REFRESH_TOKEN": "<span class="ph">&lt;refresh-token&gt;</span>",
+        "ANALYTICS_ORG_ID": "<span class="ph">&lt;org-id&gt;</span>",
+        "ACCOUNTS_SERVER_URL": "<span data-dc="accounts">https://accounts.zoho.com</span>",
+        "ANALYTICS_SERVER_URL": "<span data-dc="api">https://analyticsapi.zoho.com</span>",
+        "ALLOWED_FILE_ROOT": "<span class="ph">/absolute/path/to/data-folder</span>"
+      }
+    }
+  }
+}</code></pre></div></li>
+      <li><strong>Add the skills</strong>Clone the repo and copy the skills into your project (or <code>~/.cursor/skills</code> for all projects):
+        <div class="code"><span class="lang">bash</span><pre><code>git clone https://github.com/zoho/analytics-mcp-server.git
+cp -r analytics-mcp-server/skills/* .cursor/skills/</code></pre></div></li>
+      <li><strong>Verify</strong>In <em>Settings → Tools &amp; MCP</em>, <code>zoho-analytics</code> should show a green dot and list its tools.</li>
+    </ol>
+  </div>
+
+  <!-- VS Code -->
+  <div class="tab-panel" role="tabpanel">
+    <p>VS Code (GitHub Copilot agent mode) uses the same MCP server and skills the plugin ships with.</p>
+    <ol class="steps">
+      <li><strong>Add the MCP server</strong>Run <em>MCP: Open User Configuration</em> from the Command Palette (or create <code>.vscode/mcp.json</code> in a workspace) and paste. VS Code prompts for secrets so they stay out of the file:
+        <div class="code"><span class="lang">json · mcp.json</span><pre><code>{
+  "inputs": [
+    { "id": "za-client-id", "type": "promptString", "description": "Zoho Client ID" },
+    { "id": "za-client-secret", "type": "promptString", "description": "Zoho Client Secret", "password": true },
+    { "id": "za-refresh-token", "type": "promptString", "description": "Zoho Refresh Token", "password": true },
+    { "id": "za-org-id", "type": "promptString", "description": "Zoho Analytics Org ID" },
+    { "id": "za-file-root", "type": "promptString", "description": "Allowed file root (absolute path)" }
+  ],
+  "servers": {
+    "zoho-analytics": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "zoho-analytics-mcp-server@plugin"],
+      "env": {
+        "ANALYTICS_CLIENT_ID": "${input:za-client-id}",
+        "ANALYTICS_CLIENT_SECRET": "${input:za-client-secret}",
+        "ANALYTICS_REFRESH_TOKEN": "${input:za-refresh-token}",
+        "ANALYTICS_ORG_ID": "${input:za-org-id}",
+        "ACCOUNTS_SERVER_URL": "<span data-dc="accounts">https://accounts.zoho.com</span>",
+        "ANALYTICS_SERVER_URL": "<span data-dc="api">https://analyticsapi.zoho.com</span>",
+        "ALLOWED_FILE_ROOT": "${input:za-file-root}"
+      }
+    }
+  }
+}</code></pre></div></li>
+      <li><strong>Start the server</strong>Click the <em>Start</em> action shown above the server entry, then enter the prompted values.</li>
+      <li><strong>Add the skills</strong>Copy the <code>skills/</code> folders from the <a href="https://github.com/zoho/analytics-mcp-server/tree/main/skills" target="_blank" rel="noopener">repository</a> into <code>.github/skills/</code> in your project.</li>
+      <li><strong>Use it</strong>Open Copilot Chat, switch to <em>Agent</em> mode, and confirm the Zoho Analytics tools appear in the tools picker.</li>
+    </ol>
+  </div>
+</div>
+
+<div class="callout warn"><p><strong class="t">Keep secrets out of Git</strong>If you put credentials directly in a project-level config file, add that file to <code>.gitignore</code>. Prefer prompts or user-level config.</p></div>
+
+<h2 id="verify" data-toc="Verify it works">Verify it works</h2>
+<p>Ask your agent:</p>
+<div class="prompt">“Use Zoho Analytics to list my workspaces.”</div>
+<p>You should get a list of workspaces from your organization. If not, jump to <a href="#troubleshooting">Troubleshooting</a>.</p>
+
+<h2 id="skills" data-toc="Included skills">What’s included</h2>
+<div class="table-wrap"><table>
+  <tr><th>Component</th><th>What it does</th></tr>
+  <tr><td><code>zoho-analytics-skill</code></td><td>Guides the agent through workspaces, tables, data import/export, SQL queries, aggregate formulas, relationships and chart, pivot and summary reports.</td></tr>
+  <tr><td><code>custom-visual-zoho-analytics</code></td><td>End-to-end workflow to create, debug and package custom visual plugins (manifest, <code>main.js</code>, theme handling, zip upload).</td></tr>
+  <tr><td>Zoho Analytics MCP server</td><td>The Node.js server that executes the API calls. See the <a href="https://www.zoho.com/analytics/api/v2/zoho-analytics-mcp-server/tools.html" target="_blank" rel="noopener">tool reference</a>.</td></tr>
+</table></div>
+
+<h2 id="config" data-toc="Configuration reference">Configuration reference</h2>
+<div class="table-wrap"><table>
+  <tr><th>Setting</th><th>Required</th><th>Description</th></tr>
+  <tr><td><code>ANALYTICS_CLIENT_ID</code></td><td>Yes</td><td>Client ID of your Self Client.</td></tr>
+  <tr><td><code>ANALYTICS_CLIENT_SECRET</code></td><td>Yes</td><td>Client secret. Treated as sensitive.</td></tr>
+  <tr><td><code>ANALYTICS_REFRESH_TOKEN</code></td><td>Yes</td><td>Refresh token generated with scope <code>ZohoAnalytics.fullaccess.all</code>.</td></tr>
+  <tr><td><code>ANALYTICS_ORG_ID</code></td><td>Yes</td><td>Your Zoho Analytics organization ID.</td></tr>
+  <tr><td><code>ACCOUNTS_SERVER_URL</code></td><td>Yes</td><td>Zoho Accounts URL for your data center.</td></tr>
+  <tr><td><code>ANALYTICS_SERVER_URL</code></td><td>Yes</td><td>Zoho Analytics API URL for your data center.</td></tr>
+  <tr><td><code>ALLOWED_FILE_ROOT</code></td><td>Yes</td><td>Absolute path. The server can only read and write files inside this directory.</td></tr>
+  <tr><td><code>QUERY_DATA_RESULT_ROW_LIMITS</code></td><td>No</td><td>Maximum rows returned per query. Default 20, max 1,000. Lower values save API units and agent context.</td></tr>
+</table></div>
+
+<h3 id="datacenters" data-toc="Data centers">Data center URLs</h3>
+<p>Both URLs must match the data center your account lives in.</p>
+<div class="table-wrap"><table>
+  <tr><th>Region</th><th>Accounts Server URL</th><th>Analytics Server URL</th></tr>
+  <tr><td>US</td><td><code>https://accounts.zoho.com</code></td><td><code>https://analyticsapi.zoho.com</code></td></tr>
+  <tr><td>EU</td><td><code>https://accounts.zoho.eu</code></td><td><code>https://analyticsapi.zoho.eu</code></td></tr>
+  <tr><td>India</td><td><code>https://accounts.zoho.in</code></td><td><code>https://analyticsapi.zoho.in</code></td></tr>
+  <tr><td>Australia</td><td><code>https://accounts.zoho.com.au</code></td><td><code>https://analyticsapi.zoho.com.au</code></td></tr>
+  <tr><td>Japan</td><td><code>https://accounts.zoho.jp</code></td><td><code>https://analyticsapi.zoho.jp</code></td></tr>
+  <tr><td>Canada</td><td><code>https://accounts.zohocloud.ca</code></td><td><code>https://analyticsapi.zohocloud.ca</code></td></tr>
+  <tr><td>Saudi Arabia</td><td><code>https://accounts.zoho.sa</code></td><td><code>https://analyticsapi.zoho.sa</code></td></tr>
+  <tr><td>China</td><td><code>https://accounts.zoho.com.cn</code></td><td><code>https://analyticsapi.zoho.com.cn</code></td></tr>
+</table></div>
+
+<h2 id="troubleshooting" data-toc="Troubleshooting &amp; FAQ">Troubleshooting &amp; FAQ</h2>
+<details><summary>The server isn’t “connected” in /mcp</summary><div>
+  <p>Check <code>node --version</code> is 23 or higher, and that the Accounts and Analytics URLs are from the <em>same</em> data center. Then run <code>/reload-plugins</code> again.</p></div></details>
+<details><summary>“Invalid client” or “invalid_code” errors</summary><div>
+  <p>The refresh token is wrong or was generated for a different data center. Regenerate it in the API Console for your region, using scope <code>ZohoAnalytics.fullaccess.all</code>.</p></div></details>
+<details><summary>Import or export fails with a path error</summary><div>
+  <p>The file must be inside the <strong>Allowed File Root Directory</strong>. Move the file into that folder or change the setting, and use an absolute path.</p></div></details>
+<details><summary>Queries time out</summary><div>
+  <p>Queries need to finish within about a minute. Narrow the query with filters or aggregation, or ask the agent to query a smaller view.</p></div></details>
+<details><summary>How are API units used?</summary><div>
+  <p>Each tool call consumes Zoho Analytics API units, like any API call. Data the agent fetches is passed to the LLM, so lower the row limit if you work with sensitive data.</p></div></details>
+<details><summary>Local (Agent Plugin) or Remote (Zoho MCP)?</summary><div>
+  <p>Use the Local plugin for agent-friendly tools, skills, code mode and file import/export. Use <a href="mcp-setup.html">Remote (Zoho MCP)</a> if you don’t want to install Node.js or manage API credentials. See the <a href="index.html#which">comparison</a> on the overview page.</p></div></details>
+
+<div class="callout"><p><strong class="t">Need help?</strong>Email <a href="mailto:support@zohoanalytics.com">support@zohoanalytics.com</a></p></div>
+
+<div class="page-nav" id="page-nav"></div>
+</main>
+<aside class="toc-aside" aria-label="On this page"><h4>On this page</h4><nav class="toc" id="toc"></nav></aside>
+</div>
+<footer class="site-footer">© Zoho Corporation Pvt. Ltd. · <a href="https://www.zoho.com/analytics/" target="_blank" rel="noopener">zoho.com/analytics</a> · <a href="https://github.com/zoho/analytics-mcp-server" target="_blank" rel="noopener">GitHub</a></footer>
+<script src="assets/nav.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release Notes · Zoho MCP</title>
+<meta name="description" content="Release notes for the Zoho MCP server (Remote).">
+<link rel="icon" type="image/png" href="icons/zoho-analytics-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header"><div class="inner">
+  <button class="icon-btn" id="menu-btn" aria-label="Toggle navigation">☰</button>
+  <a class="brand" href="index.html"><img class="brand-mark" src="icons/zoho-analytics-icon.png" alt="" width="32" height="32">Zoho Analytics <small>Agent Offerings</small></a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="index.html">Overview</a>
+    <a href="plugins.html">Local</a>
+    <a href="mcp-servers.html" class="active">Remote</a>
+    <button class="icon-btn" id="theme-btn" aria-label="Toggle theme">◐</button>
+  </nav>
+</div></header>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Site pages"></aside>
+<main>
+
+<span class="eyebrow">Remote · Zoho MCP</span>
+<h1>Release Notes</h1>
+<p class="lead">What’s new in Zoho MCP: new tools, improvements and fixes in each release.</p>
+
+<h2 id="releases" data-toc="Releases">Releases</h2>
+<!--
+  To add a release, copy the block below and paste it directly under the "Releases" heading (newest first).
+
+  <article class="release">
+    <div class="release-head"><h3>v1.2.3</h3><span class="release-date">Month D, YYYY</span></div>
+    <h4>New</h4>
+    <ul><li>…</li></ul>
+    <h4>Improved</h4>
+    <ul><li>…</li></ul>
+    <h4>Fixed</h4>
+    <ul><li>…</li></ul>
+  </article>
+-->
+<article class="release">
+  <div class="release-head"><h3>December 7, 2026</h3></div>
+  <p>Added 66 tools for datasources, sharing, AutoML, tags, variables, linked workspaces, backup and users/groups.</p>
+  <ul>
+    <li><code>bulk.json</code>: <code>syncDatasource</code>, <code>refetchDatasource</code></li>
+    <li><code>metaData.json</code>: 33 read tools for datasources, sharing, AutoML, tags, formulas, variables, linked workspaces, backup/restore, users and groups</li>
+    <li><code>modelling.json</code>: 31 write tools for sharing, AutoML, tags, formulas, variables, linked workspaces, backup/restore, favorites and <code>updateDatasourceConnection</code></li>
+  </ul>
+  <p>Please refer to <a href="mcp-tools.html">tools reference</a> section for more information</p>
+</article>
+<article class="release">
+  <div class="release-head"><h3>November 27, 2026</h3></div>
+  <ul>
+    <li>Column Dependency tool</li>
+    <li>Tools related to SlideShows</li>
+    <li>Tools related to Alerts</li>
+    <li><code>x-mcp-group</code> tag added to all tools. It organizes tools into named groups to enable Dynamic Tool Discovery: instead of receiving every tool and its schema upfront, the LLM first opens the groups relevant to the user's request and then sees the tools inside them. This reduces context bloat.</li>
+    <li>Trash and restore related tools added</li>
+  </ul>
+</article>
+
+<div class="page-nav" id="page-nav"></div>
+</main>
+<aside class="toc-aside" aria-label="On this page"><h4>On this page</h4><nav class="toc" id="toc"></nav></aside>
+</div>
+<footer class="site-footer">© Zoho Corporation Pvt. Ltd. · <a href="https://www.zoho.com/analytics/" target="_blank" rel="noopener">zoho.com/analytics</a> · <a href="https://github.com/zoho/analytics-mcp-server" target="_blank" rel="noopener">GitHub</a></footer>
+<script src="assets/nav.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
