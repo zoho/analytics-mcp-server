@@ -1,29 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My GitHub Pages Website</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoho Analytics Agent Offerings</title>
+<meta name="description" content="Bring Zoho Analytics to your AI agents with the local Agent Plugin or the remote Zoho MCP server, for Claude, Cursor and VS Code.">
+<link rel="icon" type="image/png" href="icons/zoho-analytics-icon.png">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<header class="site-header"><div class="inner">
+  <button class="icon-btn" id="menu-btn" aria-label="Toggle navigation">☰</button>
+  <a class="brand" href="index.html"><img class="brand-mark" src="icons/zoho-analytics-icon.png" alt="" width="32" height="32">Zoho Analytics <small>Agent Offerings</small></a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="index.html" class="active">Overview</a>
+    <a href="plugins.html">Local</a>
+    <a href="mcp-servers.html">Remote</a>
+    <button class="icon-btn" id="theme-btn" aria-label="Toggle theme">◐</button>
+  </nav>
+</div></header>
 
-    <main class="container">
-        <div class="card">
-            <div class="icon">🚀</div>
-            <h1>Hello, GitHub Pages!</h1>
-            <p>Your website is successfully running from the <strong>/pages</strong> directory.</p>
+<div class="layout">
+<aside class="sidebar" id="sidebar" aria-label="Site pages"></aside>
+<main>
 
-            <button id="testButton">Click Me</button>
+<div class="hero">
+  <span class="eyebrow">AI agents × Business intelligence</span>
+  <h1>Let your AI agent work with Zoho Analytics</h1>
+  <p class="lead">Query data, build reports, import files and manage workspaces just by asking. Works with Claude, Cursor, VS Code and any MCP-compatible host.</p>
+  <div class="btn-row">
+    <a class="btn primary" href="plugins.html#install">Set up Local (Agent Plugin)</a>
+    <a class="btn" href="mcp-setup.html">Set up Remote (Zoho MCP)</a>
+  </div>
+</div>
 
-            <p id="message">JavaScript is ready!</p>
-        </div>
+<h2 id="offerings" data-toc="Offerings">Our offerings</h2>
+<div class="grid">
+  <a class="card" href="plugins.html">
+    <div class="ico">🧩</div><h3>Local <span class="badge">Zoho Analytics Agent Plugin</span></h3>
+    <p>Skills + an MCP server that runs on your machine, in a single install. Agent-friendly tools, code mode and file import/export.</p>
+    <span class="more">Get the plugin →</span></a>
+  <a class="card" href="mcp-setup.html">
+    <div class="ico">☁️</div><h3>Remote <span class="badge">Zoho MCP</span></h3>
+    <p>A hosted MCP server. Nothing to install: sign in through your browser and connect any MCP host with a URL.</p>
+    <span class="more">Set up Zoho MCP →</span></a>
+</div>
 
-        <footer>
-            Built with HTML, CSS & JavaScript
-        </footer>
-    </main>
+<h2 id="which" data-toc="Which should I choose?">Which should I choose?</h2>
+<div class="choose">
+  <div class="card choose-card">
+    <h3>Choose <a href="plugins.html">Local (Agent Plugin)</a> if…</h3>
+    <ul class="check">
+      <li><strong>You want agent-friendly tooling.</strong> The tools are designed for agents, and the bundled skills make tool discovery and context handling more efficient. It also supports <strong>code mode</strong> (token savings) and <strong>import/export</strong> operations, while pagination and SQL limit enforcement make it easier to save tokens and API units.</li>
+      <li><strong>You already use Claude.</strong> Claude ships with a Node.js runtime, so you don’t need to install Node.js on your system.</li>
+    </ul>
+    <p class="keep"><strong>Keep in mind</strong>API credentials are set up manually: copy the client ID, client secret and refresh token from <a href="https://api-console.zoho.com/" target="_blank" rel="noopener">api-console.zoho.com</a>. This is a one-time step. Once done, it works normally with any MCP host.</p>
+  </div>
+  <div class="card choose-card">
+    <h3>Choose <a href="mcp-setup.html">Remote (Zoho MCP)</a> if…</h3>
+    <ul class="check">
+      <li><strong>You don’t want any installation prerequisites.</strong> There’s no Node.js to set up on your side, which is especially useful with MCP hosts that don’t have a built-in Node.js runtime.</li>
+      <li><strong>You’d rather not handle credentials.</strong> Authentication happens in your browser through accounts.zoho.com (via OAuth, not session or cookies), which makes the initial setup a little easier.</li>
+    </ul>
+    <p class="keep"><strong>Keep in mind</strong>The tools map 1:1 with APIs, so they might not be completely optimised for agents in certain areas. Code mode, file import/export and other API-unit or token-saving features might not be available.</p>
+  </div>
+</div>
 
-    <script src="script.js"></script>
+<div class="callout"><p><strong class="t">Need help?</strong>Email <a href="mailto:support@zohoanalytics.com">support@zohoanalytics.com</a></p></div>
+
+<div class="page-nav" id="page-nav"></div>
+</main>
+<aside class="toc-aside" aria-label="On this page"><h4>On this page</h4><nav class="toc" id="toc"></nav></aside>
+</div>
+<footer class="site-footer">© Zoho Corporation Pvt. Ltd. · <a href="https://www.zoho.com/analytics/" target="_blank" rel="noopener">zoho.com/analytics</a> · <a href="https://github.com/zoho/analytics-mcp-server" target="_blank" rel="noopener">GitHub</a></footer>
+<script src="assets/nav.js"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
