@@ -5,6 +5,7 @@ import { requireOrgId, ToolResponse, logAndReturnError } from "../utils/common";
 import dedent from "dedent";
 import path from "path";
 import fs from "fs";
+import csvParser from "csv-parser";
 import { pollJobCompletion, QUERY_DATA_POLLING_INTERVAL, QUERY_DATA_QUEUE_TIMEOUT, QUERY_DATA_QUERY_EXECUTION_TIMEOUT, QUERY_DATA_ROW_LIMIT } from "../utils/data-util";
 import { enforceLimit } from "../utils/sql-limit-enforcer";
 import { PRODUCT_NAME } from "../config/product";
@@ -121,10 +122,18 @@ export function registerDataTools(server: ServerInstance) {
                 }
             }
 
-            const rows: string[][] = csvData
-                .trim()
-                .split('\n')
-                .map((line: string) => line.split(','));
+            const rows: string[][] = [];
+            const parser = csvParser({ headers: false });
+            // Strip a UTF-8 byte order mark so it does not end up in the first column name.
+            parser.end(csvData.replace(/^\uFEFF/, ""));
+            for await (const record of parser) {
+                const cells = Object.values<string>(record);
+                // Skip blank lines, such as trailing newlines at the end of the export.
+                if (cells.length === 0 || (cells.length === 1 && cells[0] === "")) {
+                    continue;
+                }
+                rows.push(cells);
+            }
 
             const columns: string[] = rows.shift() || [];
             const limitedRows: string[][] = rows.slice(0, QUERY_DATA_ROW_LIMIT);
