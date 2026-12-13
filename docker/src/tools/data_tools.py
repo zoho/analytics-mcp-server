@@ -141,10 +141,10 @@ async def query_data(workspace_id: str, sql_query: str, org_id: str | None = Non
     try:
         res = await retry_with_fallback([org_id], workspace_id, "WORKSPACE", query_data_implementation, workspace_id=workspace_id, sql_query=sql_query)
         try:
-            if isinstance(res, list) and len(res) >= query_data_row_limit:
+            if isinstance(res, list) and len(res) - 1 >= query_data_row_limit:
                 prefix = (
-                    f"Here are the top {query_data_row_limit} rows for the given query "
-                    f"(including the header row). It is possible (not confirmed) that there "
+                    f"Here are the top {query_data_row_limit} rows for the given query. "
+                    f"It is possible (not confirmed) that there "
                     f"could be more rows this SELECT query could have produced. "
                     f"If you need more rows, adjust the OFFSET in the SELECT query."
                     f"Note that the LIMIT cannot be increased beyond {query_data_row_limit} due to system constraints.\n\n"

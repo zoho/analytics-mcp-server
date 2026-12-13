@@ -45,11 +45,14 @@ def read_and_limit_csv(path, limit):
     local_result = []
     with open(path, 'r', newline='') as file:
         reader = csv.reader(file)
+        header = next(reader, None)
+        if header is not None:
+            local_result.append(header)
         for i, row in enumerate(reader):
             if i >= limit:
                 break
             local_result.append(row)
-    return local_result[:limit]
+    return local_result
 
 
 async def query_data_implementation(org_id, workspace_id, sql_query):
