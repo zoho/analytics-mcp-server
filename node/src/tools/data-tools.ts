@@ -129,7 +129,7 @@ export function registerDataTools(server: ServerInstance) {
             for await (const record of parser) {
                 const cells = Object.values<string>(record);
                 // Skip blank lines, such as trailing newlines at the end of the export.
-                if (cells.length === 0 || (cells.length === 1 && cells[0] === "")) {
+                if (cells.length === 0) {
                     continue;
                 }
                 rows.push(cells);
@@ -142,7 +142,7 @@ export function registerDataTools(server: ServerInstance) {
             let responseMessage = `Query executed successfully. Retrieved ${limitedRows.length} rows.\n${JSON.stringify({ columns, rows: limitedRows })}`;
             if (limitedRows.length >= QUERY_DATA_ROW_LIMIT) {
                 responseMessage = (
-                    `Here are the top ${QUERY_DATA_ROW_LIMIT} rows for the given query (including the header row). ` +
+                    `Here are the top ${QUERY_DATA_ROW_LIMIT} rows for the given query. ` +
                     `It is possible (not confirmed) that there could be more rows this SELECT query could have produced. ` +
                     `If you need more rows, adjust the OFFSET in the SELECT query. ` +
                     `Note that the LIMIT cannot be increased beyond ${QUERY_DATA_ROW_LIMIT} due to system constraints.\n\n` +

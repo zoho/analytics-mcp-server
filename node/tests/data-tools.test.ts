@@ -84,6 +84,13 @@ describe("queryData CSV output", () => {
         });
     });
 
+    test("preserves a quoted empty cell and skips a blank line at a cap of two", async () => {
+        expect(await queryData('Name\r\n""\r\n\r\nAlice\r\n')).toEqual({
+            columns: ["Name"],
+            rows: [[""], ["Alice"]],
+        });
+    });
+
     test("drops a byte order mark and trailing blank lines", async () => {
         expect(await queryData("\uFEFFCompany,City\nAcme,Pune\n\n\n")).toEqual({
             columns: ["Company", "City"],
