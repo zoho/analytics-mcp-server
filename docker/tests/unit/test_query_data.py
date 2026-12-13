@@ -21,6 +21,8 @@ from src.utils.analytics import data
             id="full-page",
         ),
         pytest.param(1, "Amount\n", [["Amount"]], False, id="header-only"),
+        pytest.param(0, "Amount\n", [["Amount"]], False, id="zero-cap"),
+        pytest.param(2, "Amount\n42\n", [["Amount"], ["42"]], False, id="below-cap"),
     ],
 )
 async def test_query_data(monkeypatch, limit, csv_content, expected_rows, expects_pagination):

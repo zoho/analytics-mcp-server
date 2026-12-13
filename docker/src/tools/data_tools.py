@@ -141,7 +141,11 @@ async def query_data(workspace_id: str, sql_query: str, org_id: str | None = Non
     try:
         res = await retry_with_fallback([org_id], workspace_id, "WORKSPACE", query_data_implementation, workspace_id=workspace_id, sql_query=sql_query)
         try:
-            if isinstance(res, list) and len(res) - 1 >= query_data_row_limit:
+            if (
+                isinstance(res, list)
+                and query_data_row_limit > 0
+                and len(res) - 1 >= query_data_row_limit
+            ):
                 prefix = (
                     f"Here are the top {query_data_row_limit} rows for the given query. "
                     f"It is possible (not confirmed) that there "
