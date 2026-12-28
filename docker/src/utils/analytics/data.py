@@ -59,7 +59,7 @@ async def query_data_implementation(org_id, workspace_id, sql_query):
         bulk = analytics_client.get_bulk_instance(org_id, workspace_id)
         job_id = await asyncio.to_thread(bulk.initiate_bulk_export_using_sql, sql_query, "CSV")
         status_messages = {
-            'error': "Some internal error ocurred (Not likely due to the query). Please try again later.",
+            'error': "Some internal error occurred (Not likely due to the query). Please try again later.",
             'queue_timeout': "Query Job accepted, but queue processing is slow. Please try again later.",
             'execution_timeout': "Query is taking too long to execute, maybe due to the complexity. Please try a simpler query"
         }
@@ -163,9 +163,9 @@ async def export_view_implementation(org_id, response_file_format, response_file
                 config={"dashboardLayout":1}
             )
             status_messages = {
-                'error': "Some internal error ocurred. Please try again later.",
+                'error': "Some internal error occurred. Please try again later.",
                 'queue_timeout': "Dashboard export Job accepted, but queue processing is slow. Please try again later.",
-                'execution_timeout': "Dashboard is taking too long to export, maybe due to the complexity. Please try a again later."
+                'execution_timeout': "Dashboard is taking too long to export, maybe due to the complexity. Please try again later."
             }
             error_message = await poll_job_completion(bulk, job_id, status_messages)
             if error_message:

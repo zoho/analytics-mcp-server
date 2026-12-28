@@ -1680,7 +1680,7 @@ class AnalyticsClient:
 
         def make_view_public(self, config = {}):
             """
-            Make the specified view publically accessible.
+            Make the specified view publicly accessible.
             @param config: Contains any additional control parameters. Can be C{None}.
             @type config:dictionary
             @raise ServerError: If the server has received the request but did not process the request due to some error.

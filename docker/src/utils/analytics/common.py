@@ -4,7 +4,7 @@ import asyncio
 
 async def retry_with_fallback(original_org_id, entity_id, entity_type, api_call, *args, **kwargs):
     if not isinstance(original_org_id, list):
-        raise ValueError("original_id must be passed as a list to allow modification")
+        raise ValueError("original_org_id must be passed as a list to allow modification")
     try:
         return await api_call(org_id=original_org_id[0], *args, **kwargs)
     except Exception as e:

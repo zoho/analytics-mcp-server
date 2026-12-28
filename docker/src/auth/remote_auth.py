@@ -28,7 +28,7 @@ with the static limitations of the Zoho Accounts provider.
 
 3.  Credential Masquerading: Instead of forwarding the registration request upstream (which would fail), 
     the proxy immediately returns a successful DCR response with generated credentials
-    while it uses the pre-registered credentials for the acutal operations.
+    while it uses the pre-registered credentials for the actual operations.
 """
 
 

@@ -1714,7 +1714,7 @@ class WorkspaceAPI
     }
 
     /**
-     * Change users staus in the specified workspace.
+     * Change users status in the specified workspace.
      * @method changeWorkspaceUserStatus
      * @param {JSONArray} emailIds - The email address of the users.
      * @param {String} operation - New status for the users ( Values -  activate | deactivate )
@@ -2334,7 +2334,7 @@ class ViewAPI
     }
 
     /**
-     * Make the specified view publically accessible.
+     * Make the specified view publicly accessible.
      * @method makeViewPublic
      * @param {Object} config={} - Contains any additional control attributes.
      * @returns {String} Public URL.
