@@ -245,7 +245,7 @@ export function registerDataTools(server: ServerInstance) {
                     if (viewType === "dashboard") {
                         const jobId = await bulk.initiateBulkExport(viewId, "pdf", { dashboardLayout: 1 });
                         const statusMessages: Record<string, string> = {
-                            error: "Some internal error ocurred. Please try again later.",
+                            error: "Some internal error occurred. Please try again later.",
                             queue_timeout: "Dashboard export Job accepted, but queue processing is slow. Please try again later.",
                             execution_timeout: "Dashboard is taking too long to export, maybe due to the complexity. Please try again later."
                         };
@@ -264,7 +264,7 @@ export function registerDataTools(server: ServerInstance) {
                     if (viewType === "table") {
                         const jobId = await bulk.initiateBulkExport(viewId, responseFileFormat);
                         const statusMessages: Record<string, string> = {
-                            error: "Some internal error ocurred. Please try again later.",
+                            error: "Some internal error occurred. Please try again later.",
                             queue_timeout: "Table export job accepted, but queue processing is slow. Please try again later.",
                             execution_timeout: "Table is taking too long to export. Please try again later."
                         };
@@ -283,7 +283,7 @@ export function registerDataTools(server: ServerInstance) {
                     // the requested format (if supported). If this fails, surface the error.
                     const jobId = await bulk.initiateBulkExport(viewId, responseFileFormat);
                     const statusMessages: Record<string, string> = {
-                        error: "Some internal error ocurred. Please try again later.",
+                        error: "Some internal error occurred. Please try again later.",
                         queue_timeout: "Dashboard export Job accepted, but queue processing is slow. Please try again later.",
                         execution_timeout: "Dashboard is taking too long to export, maybe due to the complexity. Please try again later."
                     };

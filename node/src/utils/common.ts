@@ -37,7 +37,7 @@ const messageSchema = z.object({
 
 const contentSchema = z.object({
   content: z.array(messageSchema).default([
-    { type: "text" as const, text: "No Reponse Message" }
+    { type: "text" as const, text: "No Response Message" }
   ]),
 });
 

@@ -20,7 +20,7 @@ async def import_data(workspace_id: str, table_id: str, data: list[dict] | None 
     </use_case>
 
     <important_notes>
-    - Make sure the the table already exists in the workspace before importing data.
+    - Make sure the table already exists in the workspace before importing data.
     - If no table exists, create a table first using the create_table tool before importing the data.
     - if the file_path is a remote URL, download the file using download_file tool before using this tool.
     - if the file_path is a remote URL and table does not exist, you can create a new table using the create_table tool, analyse the structure of the file first, then create the table and  import the data.
