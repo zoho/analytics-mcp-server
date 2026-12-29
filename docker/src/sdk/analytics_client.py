@@ -2440,6 +2440,7 @@ class AnalyticsClient:
             if not (str(resp_obj.status_code).startswith("2")):
                 if not self.auth.is_remote and self.is_oauth_expired(resp_obj):
                     self.regenerate_analytics_oauth_token()
+                    batch_file.seek(0)
                     resp_obj = self.submit_import_request(request_url, config_data, request_headers, self.auth.get_access_token(),
                                                           files)
                     if not (str(resp_obj.status_code).startswith("2")):
@@ -2485,6 +2486,7 @@ class AnalyticsClient:
                 if bool(data):
                     resp_obj = self.submit_import_request(request_url, config_data, request_headers, self.auth.get_access_token())
                 else:
+                    files['FILE'].seek(0)
                     resp_obj = self.submit_import_request(request_url, config_data, request_headers, self.auth.get_access_token(), files)
                 if not (str(resp_obj.status_code).startswith("2")):
                     raise ServerError(resp_obj.resp_content, False)
